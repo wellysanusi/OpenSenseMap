@@ -8,14 +8,14 @@ using System.Text.Json.Serialization;
 
 namespace Services
 {
-    public class SenseBoxCreation : ISenseBoxCreation
+    public class SenseBoxCreationService : ISenseBoxCreation
     {
         private readonly HttpClient _httpClient;
         private readonly IOpenSenseMapRequestMapper _requestMapper;
         private readonly IOpenSenseMapResponseMapper _responseMapper;
         private readonly ITokenStore _tokenStore;
 
-        public SenseBoxCreation(HttpClient httpClient, IOpenSenseMapRequestMapper requestMapper, IOpenSenseMapResponseMapper responseMapper, ITokenStore tokenStore)
+        public SenseBoxCreationService(HttpClient httpClient, IOpenSenseMapRequestMapper requestMapper, IOpenSenseMapResponseMapper responseMapper, ITokenStore tokenStore)
         {
             _httpClient = httpClient;
             _requestMapper = requestMapper;

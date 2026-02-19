@@ -13,14 +13,14 @@ builder.Services.AddMemoryCache();
 builder.Services.AddHttpClient<UserRegistrationService>();
 builder.Services.AddHttpClient<UserAuthenticationService>();
 builder.Services.AddHttpClient<UserSignOutService>();
-builder.Services.AddHttpClient<SenseBoxCreation>();
-builder.Services.AddHttpClient<SenseBoxRetrievalById>();
+builder.Services.AddHttpClient<SenseBoxCreationService>();
+builder.Services.AddHttpClient<SenseBoxRetrievalByIdService>();
 builder.Services.AddSingleton<ITokenStore, InMemoryTokenStore>();
 builder.Services.AddScoped<IUserRegistration, UserRegistrationService>();
 builder.Services.AddScoped<IUserAuthentication, UserAuthenticationService>();
 builder.Services.AddScoped<IUserSignOut, UserSignOutService>();
-builder.Services.AddScoped<ISenseBoxCreation, SenseBoxCreation>();
-builder.Services.AddScoped<ISenseBoxRetrievalById, SenseBoxRetrievalById>();
+builder.Services.AddScoped<ISenseBoxCreation, SenseBoxCreationService>();
+builder.Services.AddScoped<ISenseBoxRetrievalById, SenseBoxRetrievalByIdService>();
 builder.Services.AddScoped<IOpenSenseMapRequestMapper, OpenSenseMapRequestMapper>();
 builder.Services.AddScoped<IOpenSenseMapResponseMapper, OpenSenseMapResponseMapper>();
 builder.Services.AddControllers().AddJsonOptions(options =>
