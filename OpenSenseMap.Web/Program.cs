@@ -21,8 +21,8 @@ builder.Services.AddScoped<IUserAuthentication, UserAuthenticationService>();
 builder.Services.AddScoped<IUserSignOut, UserSignOutService>();
 builder.Services.AddScoped<ISenseBoxCreation, SenseBoxCreationService>();
 builder.Services.AddScoped<ISenseBoxRetrievalById, SenseBoxRetrievalByIdService>();
-builder.Services.AddScoped<IOpenSenseMapRequestMapper, OpenSenseMapRequestMapper>();
-builder.Services.AddScoped<IOpenSenseMapResponseMapper, OpenSenseMapResponseMapper>();
+builder.Services.AddTransient<IOpenSenseMapRequestMapper, OpenSenseMapRequestMapper>();
+builder.Services.AddTransient<IOpenSenseMapResponseMapper, OpenSenseMapResponseMapper>();
 builder.Services.AddControllers().AddJsonOptions(options =>
 {
     options.JsonSerializerOptions.DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull;
