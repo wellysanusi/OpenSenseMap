@@ -10,13 +10,17 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 
 builder.Services.AddMemoryCache();
-builder.Services.AddHttpClient<OpenSenseMapService>();
+builder.Services.AddHttpClient<UserRegistrationService>();
+builder.Services.AddHttpClient<UserAuthenticationService>();
+builder.Services.AddHttpClient<UserSignOutService>();
+builder.Services.AddHttpClient<SenseBoxCreation>();
+builder.Services.AddHttpClient<SenseBoxRetrievalById>();
 builder.Services.AddSingleton<ITokenStore, InMemoryTokenStore>();
-builder.Services.AddScoped<IUserRegistration>(sp => sp.GetRequiredService<OpenSenseMapService>());
-builder.Services.AddScoped<IUserAuthentication>(sp => sp.GetRequiredService<OpenSenseMapService>());
-builder.Services.AddScoped<IUserSignOut>(sp => sp.GetRequiredService<OpenSenseMapService>());
-builder.Services.AddScoped<ISenseBoxCreation>(sp => sp.GetRequiredService<OpenSenseMapService>());
-builder.Services.AddScoped<ISenseBoxRetrievalById>(sp => sp.GetRequiredService<OpenSenseMapService>());
+builder.Services.AddScoped<IUserRegistration, UserRegistrationService>();
+builder.Services.AddScoped<IUserAuthentication, UserAuthenticationService>();
+builder.Services.AddScoped<IUserSignOut, UserSignOutService>();
+builder.Services.AddScoped<ISenseBoxCreation, SenseBoxCreation>();
+builder.Services.AddScoped<ISenseBoxRetrievalById, SenseBoxRetrievalById>();
 builder.Services.AddScoped<IOpenSenseMapRequestMapper, OpenSenseMapRequestMapper>();
 builder.Services.AddScoped<IOpenSenseMapResponseMapper, OpenSenseMapResponseMapper>();
 builder.Services.AddControllers().AddJsonOptions(options =>
